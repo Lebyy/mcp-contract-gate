@@ -1,0 +1,13 @@
+{
+  "name": "mcp-contract-gate",
+  "version": "0.1.0",
+  "private": false,
+  "description": "Local, deterministic contract checks for recorded AI tool-call traces.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "demo": "node src/cli.js --policy examples/policy.json --trace examples/trace.json"
+  },
+  "engines": { "node": ">=20" },
+  "license": "MIT"
+}

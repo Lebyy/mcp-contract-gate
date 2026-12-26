@@ -1,0 +1,4 @@
+[
+  { "tool": "search", "args": { "query": "test data only" } },
+  { "tool": "lookup_order", "args": { "orderId": "example-100" } }
+]

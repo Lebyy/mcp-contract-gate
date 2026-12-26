@@ -1,0 +1,6 @@
+{
+  "tools": {
+    "search": { "maxCalls": 2, "requiredArgs": ["query"], "forbiddenArgs": ["apiKey"] },
+    "lookup_order": { "maxCalls": 1, "requiredArgs": ["orderId"] }
+  }
+}
