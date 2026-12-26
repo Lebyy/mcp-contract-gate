@@ -42,7 +42,8 @@ Trace events are `{ "tool": "search", "args": { "query": "..." } }`.
 1. A trace cannot pass with an undeclared tool.
 2. A trace cannot pass after a declared tool exceeds its call limit.
 3. A trace cannot pass when a declared required argument is absent/empty or a forbidden argument is present.
-4. Invalid policy is rejected before trace evaluation.
+4. Policy tool names and argument keys are matched as own properties, so inherited `Object.prototype` names cannot substitute for declared fields.
+5. Invalid policy is rejected before trace evaluation.
 
 ## Scope and limitations
 

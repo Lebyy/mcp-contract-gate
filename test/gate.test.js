@@ -40,6 +40,24 @@ test("does not treat inherited Object.prototype names as declared tools", () => 
   }
 });
 
+test("treats prototype-named argument keys as absent unless explicitly provided", () => {
+  const argPolicy = { tools: { search: { requiredArgs: ["toString"], forbiddenArgs: ["constructor"] } } };
+  const absent = evaluateTrace(argPolicy, [{ tool: "search", args: {} }]);
+  assert.deepEqual(absent.findings.map((finding) => finding.code), ["missing_required_arg"]);
+  const present = evaluateTrace(argPolicy, [{ tool: "search", args: { toString: "value", constructor: "value" } }]);
+  assert.deepEqual(present.findings.map((finding) => finding.code), ["forbidden_arg"]);
+});
+
+test("reports malformed trace events and continues checking valid events", () => {
+  const result = evaluateTrace(policy, [null, { args: {} }, { tool: 7, args: {} }, { tool: "search", args: [] }, { tool: "search", args: { query: "ok" } }]);
+  assert.equal(result.checkedEvents, 5);
+  assert.deepEqual(result.findings.map((finding) => finding.code), ["invalid_event", "invalid_event", "invalid_event", "invalid_event"]);
+});
+
+test("rejects a non-array trace", () => {
+  assert.throws(() => evaluateTrace(policy, {}), /trace must be an array/);
+});
+
 test("rejects malformed policies before evaluating a trace", () => {
   assert.throws(() => validatePolicy({ tools: { search: { maxCalls: -1 } } }), /non-negative integer/);
   assert.throws(() => validatePolicy({ tools: { search: { forbiddenArgs: [7] } } }), /array of strings/);

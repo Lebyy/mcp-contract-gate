@@ -52,12 +52,12 @@ export function evaluateTrace(policy, trace) {
       findings.push({ code: "call_limit_exceeded", index, tool: event.tool, message: `tool ${event.tool} exceeded maxCalls=${rule.maxCalls}` });
     }
     for (const key of rule.requiredArgs ?? []) {
-      if (!(key in event.args) || event.args[key] === "") {
+      if (!Object.hasOwn(event.args, key) || event.args[key] === "") {
         findings.push({ code: "missing_required_arg", index, tool: event.tool, arg: key, message: `tool ${event.tool} is missing required argument ${key}` });
       }
     }
     for (const key of rule.forbiddenArgs ?? []) {
-      if (key in event.args) {
+      if (Object.hasOwn(event.args, key)) {
         findings.push({ code: "forbidden_arg", index, tool: event.tool, arg: key, message: `tool ${event.tool} included forbidden argument ${key}` });
       }
     }
