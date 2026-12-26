@@ -31,6 +31,15 @@ test("flags unknown tools and unsafe or incomplete arguments", () => {
   ]);
 });
 
+test("does not treat inherited Object.prototype names as declared tools", () => {
+  for (const tool of ["toString", "constructor"]) {
+    const result = evaluateTrace(policy, [{ tool, args: {} }]);
+    assert.equal(result.ok, false);
+    assert.deepEqual(result.findings.map((finding) => finding.code), ["unknown_tool"]);
+    assert.equal(result.findings[0].tool, tool);
+  }
+});
+
 test("rejects malformed policies before evaluating a trace", () => {
   assert.throws(() => validatePolicy({ tools: { search: { maxCalls: -1 } } }), /non-negative integer/);
   assert.throws(() => validatePolicy({ tools: { search: { forbiddenArgs: [7] } } }), /array of strings/);

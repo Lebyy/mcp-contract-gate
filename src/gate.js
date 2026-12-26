@@ -40,7 +40,8 @@ export function evaluateTrace(policy, trace) {
       findings.push({ code: "invalid_event", index, message: malformed });
       continue;
     }
-    const rule = policy.tools[event.tool];
+    const declared = Object.hasOwn(policy.tools, event.tool);
+    const rule = declared ? policy.tools[event.tool] : undefined;
     if (!rule) {
       findings.push({ code: "unknown_tool", index, tool: event.tool, message: `tool ${event.tool} is not declared by policy` });
       continue;
