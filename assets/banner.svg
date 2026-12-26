@@ -1,0 +1,104 @@
+<svg width="1280" height="340" viewBox="0 0 1280 340" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">MCP Contract Gate</title>
+  <desc id="desc">A dark vector banner with a glowing contract gate and a tool-call trace passing through it.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1280" y2="340" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#050712"/>
+      <stop offset="0.52" stop-color="#0B1226"/>
+      <stop offset="1" stop-color="#061A1F"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(210 160) rotate(24) scale(340 230)">
+      <stop stop-color="#6D5DF6" stop-opacity=".46"/>
+      <stop offset="1" stop-color="#6D5DF6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1080 180) rotate(160) scale(330 230)">
+      <stop stop-color="#18D4C4" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#18D4C4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="line" x1="96" y1="0" x2="1184" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6D5DF6" stop-opacity=".1"/>
+      <stop offset=".45" stop-color="#6D5DF6"/>
+      <stop offset=".55" stop-color="#18D4C4"/>
+      <stop offset="1" stop-color="#18D4C4" stop-opacity=".1"/>
+    </linearGradient>
+    <linearGradient id="gate" x1="612" y1="92" x2="702" y2="248" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9B8CFF"/>
+      <stop offset="1" stop-color="#27E0CE"/>
+    </linearGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="8"/></filter>
+  </defs>
+
+  <rect width="1280" height="340" rx="28" fill="url(#bg)"/>
+  <rect x=".5" y=".5" width="1279" height="339" rx="27.5" stroke="#FFFFFF" stroke-opacity=".12"/>
+  <rect width="1280" height="340" rx="28" fill="url(#glowA)"/>
+  <rect width="1280" height="340" rx="28" fill="url(#glowB)"/>
+
+  <g opacity=".22" stroke="#8D9BC8" stroke-width="1">
+    <path d="M0 52H1280M0 102H1280M0 152H1280M0 202H1280M0 252H1280M0 302H1280"/>
+    <path d="M80 0V340M180 0V340M280 0V340M380 0V340M480 0V340M580 0V340M680 0V340M780 0V340M880 0V340M980 0V340M1080 0V340M1180 0V340"/>
+  </g>
+
+  <g opacity=".55">
+    <circle cx="120" cy="90" r="3" fill="#6D5DF6"/>
+    <circle cx="1180" cy="84" r="3" fill="#18D4C4"/>
+    <circle cx="1030" cy="280" r="2" fill="#6D5DF6"/>
+    <circle cx="215" cy="268" r="2" fill="#18D4C4"/>
+    <path d="M0 291C166 291 190 246 352 252" stroke="#6D5DF6" stroke-opacity=".35" stroke-width="1"/>
+    <path d="M928 74C1034 74 1085 112 1280 82" stroke="#18D4C4" stroke-opacity=".35" stroke-width="1"/>
+  </g>
+
+  <g stroke="url(#line)" stroke-width="2" stroke-linecap="round">
+    <path d="M128 170H492"/>
+    <path d="M788 170H1152"/>
+  </g>
+  <g fill="#0A1022" stroke="#6D5DF6" stroke-width="2">
+    <rect x="116" y="146" width="54" height="48" rx="12"/>
+    <rect x="244" y="146" width="54" height="48" rx="12"/>
+  </g>
+  <g fill="#0A1022" stroke="#18D4C4" stroke-width="2">
+    <rect x="1092" y="146" width="54" height="48" rx="12"/>
+    <rect x="960" y="146" width="54" height="48" rx="12"/>
+  </g>
+  <g fill="#8D9BC8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" text-anchor="middle">
+    <text x="143" y="176">{ }</text>
+    <text x="271" y="176">→</text>
+    <text x="987" y="176">✓</text>
+    <text x="1119" y="176">CI</text>
+  </g>
+
+  <g>
+    <circle cx="640" cy="170" r="64" fill="#18D4C4" opacity=".16" filter="url(#blur)">
+      <animate attributeName="opacity" values=".12;.3;.12" dur="3.2s" repeatCount="indefinite"/>
+    </circle>
+    <path d="M640 108L700 142V204L640 238L580 204V142L640 108Z" fill="#091126" stroke="url(#gate)" stroke-width="3"/>
+    <path d="M617 170L634 187L664 153" stroke="#E9FFFB" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="640" cy="170" r="48" stroke="#8D9BC8" stroke-opacity=".28" stroke-width="1" stroke-dasharray="4 8">
+      <animateTransform attributeName="transform" type="rotate" from="0 640 170" to="360 640 170" dur="16s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <g>
+    <rect x="112" y="72" width="54" height="54" rx="16" fill="#6D5DF6" fill-opacity=".16" stroke="#8A7DFF" stroke-opacity=".7"/>
+    <circle cx="139" cy="99" r="10" stroke="#AFA5FF" stroke-width="3"/>
+    <path d="M139 84V89M139 109V114M124 99H129M149 99H154" stroke="#AFA5FF" stroke-width="3" stroke-linecap="round"/>
+    <text x="184" y="96" fill="#F5F7FF" font-family="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="22" font-weight="800" letter-spacing="1.6">RECORDED TRACE</text>
+    <text x="184" y="121" fill="#93A0C2" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">JSON · tool call · args</text>
+  </g>
+
+  <g>
+    <rect x="1000" y="72" width="54" height="54" rx="16" fill="#18D4C4" fill-opacity=".14" stroke="#43F0DE" stroke-opacity=".7"/>
+    <path d="M1013 100L1024 111L1041 88" stroke="#9EFFF4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="1000" y="96" text-anchor="end" fill="#F5F7FF" font-family="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="22" font-weight="800" letter-spacing="1.6">CONTRACT CHECK</text>
+    <text x="1000" y="121" text-anchor="end" fill="#93A0C2" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">deterministic · local · zero deps</text>
+  </g>
+
+  <text x="640" y="292" text-anchor="middle" fill="#F8FAFF" font-family="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="42" font-weight="850" letter-spacing="1.4">MCP CONTRACT GATE</text>
+  <text x="640" y="320" text-anchor="middle" fill="#9AA8C8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" letter-spacing=".7">recorded tool-call traces → small JSON policy → CI-friendly findings</text>
+
+  <circle r="4" fill="#B9AEFF" opacity=".9">
+    <animateMotion dur="4.8s" repeatCount="indefinite" path="M128 170H492"/>
+  </circle>
+  <circle r="4" fill="#6DF8E9" opacity=".9">
+    <animateMotion dur="4.8s" repeatCount="indefinite" path="M788 170H1152"/>
+  </circle>
+</svg>
