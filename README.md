@@ -48,7 +48,6 @@ Trace events are `{ "tool": "search", "args": { "query": "..." } }`.
 
 - This is not an MCP proxy, approval workflow, secret scanner, or sandbox.
 - It has no cryptographic trace attestation, schema/type validation, timestamps, or concurrency model yet.
-- `forbiddenArgs` is accepted as an array but is intentionally minimally validated in this MVP; validate it at the policy authoring boundary before using this for a security decision.
 - Passing fixtures only prove those fixtures conform; they do not prove an agent is safe in production. Add real sanitized failure traces and run this in CI to validate demand and usefulness.
 
 ## License

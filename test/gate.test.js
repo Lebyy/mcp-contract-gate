@@ -33,4 +33,5 @@ test("flags unknown tools and unsafe or incomplete arguments", () => {
 
 test("rejects malformed policies before evaluating a trace", () => {
   assert.throws(() => validatePolicy({ tools: { search: { maxCalls: -1 } } }), /non-negative integer/);
+  assert.throws(() => validatePolicy({ tools: { search: { forbiddenArgs: [7] } } }), /array of strings/);
 });

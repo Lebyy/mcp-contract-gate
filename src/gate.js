@@ -12,8 +12,10 @@ export function validatePolicy(policy) {
     if (rule.maxCalls !== undefined && (!Number.isInteger(rule.maxCalls) || rule.maxCalls < 0)) {
       throw new Error(`maxCalls for ${name} must be a non-negative integer`);
     }
-    if (rule.requiredArgs !== undefined && (!Array.isArray(rule.requiredArgs) || !rule.requiredArgs.every((key) => typeof key === "string"))) {
-      throw new Error(`requiredArgs for ${name} must be an array of strings`);
+    for (const field of ["requiredArgs", "forbiddenArgs"]) {
+      if (rule[field] !== undefined && (!Array.isArray(rule[field]) || !rule[field].every((key) => typeof key === "string"))) {
+        throw new Error(`${field} for ${name} must be an array of strings`);
+      }
     }
   }
 }
