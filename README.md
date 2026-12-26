@@ -66,7 +66,7 @@ Prototype-named tools and argument keys (`toString`, `constructor`, …) are tre
 <img src="assets/architecture.svg" alt="Architecture: trace JSON and policy JSON enter a deterministic gate, producing structured findings and exit codes" width="100%" />
 </div>
 
-`src/cli.js` reads local JSON → `src/gate.js` validates policy and evaluates events with call counters → the CLI maps the result to exit `0` (conforming) or `1` (findings).
+`src/cli.js` reads local JSON → `src/gate.js` validates policy and evaluates events with call counters → the CLI maps the result to exit `0` (conforming), `1` (findings), or `2` (invalid input).
 
 ### Policy shape
 
