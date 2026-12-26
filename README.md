@@ -46,6 +46,12 @@ Expected:
 }
 ```
 
+<p align="center">
+  <img src="assets/demo-terminal.svg" alt="Terminal output of npm run demo: ok is true, checkedEvents is 2, findings is empty" width="880">
+</p>
+
+Recorded output from `npm run demo`.
+
 To make the gate fail, add an undeclared tool, a third `search` call, an empty required argument, or a forbidden `apiKey` key to `examples/trace.json`.
 
 ## 🧭 What it checks
